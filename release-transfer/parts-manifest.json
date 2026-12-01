@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "tag": "v1.2.0",
+  "stagingRef": "release-assets-v1.2.0-1796116666",
+  "artifacts": [
+    {
+      "name": "BDFZ-v1.2.0-3.apk",
+      "path": "artifacts/BDFZ-v1.2.0-3.apk",
+      "sha256": "64fb2b7a66a10a2a70716902f881802568cabe385a4967dceae69c383bb73b04",
+      "size": 45671089
+    },
+    {
+      "name": "BDFZ-v1.2.0-3-armeabi-v7a.apk",
+      "path": "artifacts/BDFZ-v1.2.0-3-armeabi-v7a.apk",
+      "sha256": "8102c7320a090e6d021e999e9f3892aa11062a19d2d491c2d9776ffe39aacc61",
+      "size": 39215837
+    }
+  ]
+}

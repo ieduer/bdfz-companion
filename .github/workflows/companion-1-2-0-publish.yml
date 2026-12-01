@@ -1,0 +1,59 @@
+name: Publish locally signed Companion 1.2.0
+run-name: Publish both locally signed Suen-App APKs
+on:
+  push:
+    branches: ['release-build/suen-companion-1.2.0-2c6721b']
+    paths: ['.github/workflows/companion-1-2-0-publish.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46611833124
+          pattern: companion-1.2.0-3-*-unsigned
+          path: unsigned
+      - name: Stage and publish the exact bytes signed on the Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release-stage/artifacts"
+          cp release-transfer/parts-manifest.json "$RUNNER_TEMP/release-stage/"
+          gh auth setup-git
+          stage="$RUNNER_TEMP/release-stage"
+          for abi in arm64-v8a armeabi-v7a; do
+            name='BDFZ-v1.2.0-3.apk'
+            if [[ "$abi" == armeabi-v7a ]]; then name='BDFZ-v1.2.0-3-armeabi-v7a.apk'; fi
+            in="unsigned/companion-1.2.0-3-$abi-unsigned"
+            (cd "$in"; sha256sum -c SHA256SUMS; test "$(cat SOURCE)" = '2c6721b77fea7bf467ff197f4fd937fba3cf139b')
+            zstd -q -d --long=27 --patch-from="$in/BDFZ-1.2.0-3-$abi-unsigned.apk" "release-transfer/$abi.zst" -o "$stage/artifacts/$name"
+            expected="$(jq -er --arg n "$name" '.artifacts[]|select(.name==$n)|.sha256' "$stage/parts-manifest.json")"
+            bytes="$(jq -er --arg n "$name" '.artifacts[]|select(.name==$n)|.size' "$stage/parts-manifest.json")"
+            test "$(stat -c %s "$stage/artifacts/$name")" = "$bytes"
+            echo "$expected  $stage/artifacts/$name" | sha256sum -c -
+          done
+          (
+            cd "$stage"
+            git init --initial-branch=staging --quiet
+            git config user.name 'BDFZ Release Automation'
+            git config user.email 'release@bdfz.net'
+            git add -- artifacts parts-manifest.json
+            git commit -qm 'Stage signed Companion 1.2.0 APKs'
+            git push "https://github.com/$GITHUB_REPOSITORY.git" 'HEAD:refs/heads/release-assets-v1.2.0-1796116666'
+          )
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          安卓版的工具、搜尋與首頁捷徑會讀取 i.rdfzer.com 的站點目錄。本版收錄 61 個站點，新增 22 個入口，並同步 7 個既有入口的名稱。首次離線開啟也可使用內建目錄。
+
+          一般 Android 手機請下載 BDFZ-v1.2.0-3.apk。舊款 32 位元裝置請選擇檔名含 armeabi-v7a 的版本。
+          NOTES
+          gh release create v1.2.0 "$stage/artifacts/BDFZ-v1.2.0-3.apk" "$stage/artifacts/BDFZ-v1.2.0-3-armeabi-v7a.apk" release-transfer/latest.json --target '2c6721b77fea7bf467ff197f4fd937fba3cf139b' --repo "$GITHUB_REPOSITORY" --title 'Suen-App 安卓版 1.2.0' --notes-file "$RUNNER_TEMP/release-notes.md"

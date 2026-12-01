@@ -1,0 +1,12 @@
+{
+  "version": "1.2.0",
+  "versionCode": 3,
+  "abi": "arm64-v8a",
+  "sha256": "64fb2b7a66a10a2a70716902f881802568cabe385a4967dceae69c383bb73b04",
+  "legacyAbi": "armeabi-v7a",
+  "legacySha256": "8102c7320a090e6d021e999e9f3892aa11062a19d2d491c2d9776ffe39aacc61",
+  "releasedAt": "2026-12-01T09:17:46Z",
+  "downloadUrl": "https://img.bdfz.net/apps/bdfz-companion/latest.apk",
+  "legacyDownloadUrl": "https://img.bdfz.net/apps/bdfz-companion/releases/BDFZ-v1.2.0-3-armeabi-v7a.apk",
+  "githubRelease": "https://github.com/ieduer/bdfz-companion/releases/tag/v1.2.0"
+}
