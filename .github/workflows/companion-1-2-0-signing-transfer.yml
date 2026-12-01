@@ -1,0 +1,53 @@
+name: Deliver exact unsigned APKs to the local signer
+run-name: Prepare 1.2.0 local signing transfer
+on:
+  push:
+    branches: ['release-build/suen-companion-1.2.0-2c6721b']
+    paths: ['.github/workflows/companion-1-2-0-signing-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download the two completed build artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46611833124
+          pattern: companion-1.2.0-3-*-unsigned
+          path: built
+      - name: Prepare a transfer against the installed 1.1.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir transfer
+          for abi in arm64-v8a armeabi-v7a; do
+            old='BDFZ-v1.1.0-2.apk'
+            digest='1814ac4558e70d66bc801533cc4a3632e5fe47f9256131829f465e9028580dce'
+            if [[ "$abi" == 'armeabi-v7a' ]]; then
+              old='BDFZ-v1.1.0-2-armeabi-v7a.apk'
+              digest='b8cfa2f42fd0d6f406c45950a1a20723e8c66162ba83fd66114b6efc0a1b68f3'
+            fi
+            curl --fail --silent --show-error --location --retry 1 --max-time 90 "https://img.bdfz.net/apps/bdfz-companion/releases/$old" -o "$old"
+            echo "$digest  $old" | sha256sum -c -
+            in="built/companion-1.2.0-3-$abi-unsigned"
+            (cd "$in"; sha256sum -c SHA256SUMS; test "$(cat SOURCE)" = '2c6721b77fea7bf467ff197f4fd937fba3cf139b')
+            mkdir -p "transfer/$abi"
+            zstd -q -7 --long=27 --patch-from="$old" "$in/BDFZ-1.2.0-3-$abi-unsigned.apk" -o "$abi.zst"
+            split -b 384K -d -a 4 "$abi.zst" "transfer/$abi/part-"
+            cp "$in/SHA256SUMS" "$in/SOURCE" "transfer/$abi/"
+            wc -c "$abi.zst"
+          done
+          gh auth setup-git
+          cd transfer
+          git init -q --initial-branch=out
+          git config user.name 'BDFZ Release Automation'
+          git config user.email 'release@bdfz.net'
+          git add -- arm64-v8a armeabi-v7a
+          git commit -qm 'Transport exact CI APKs to the authorized local signer'
+          git push "https://github.com/$GITHUB_REPOSITORY.git" 'HEAD:refs/heads/release-transfer/suen-companion-1.2.0-46611833124'
