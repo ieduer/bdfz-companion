@@ -1,0 +1,71 @@
+name: Companion 1.2.0 unsigned release build
+run-name: Compile Companion 1.2.0 for local signing
+on:
+  push:
+    branches: ['release-build/suen-companion-1.2.0-2c6721b']
+    paths: ['.github/workflows/companion-1-2-0-unsigned.yml']
+permissions:
+  contents: read
+concurrency:
+  group: companion-1-2-0-unsigned-2c6721b
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
+    env:
+      ABI: ${{ matrix.abi }}
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      SOURCE_SHA: 2c6721b77fea7bf467ff197f4fd937fba3cf139b
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2c6721b77fea7bf467ff197f4fd937fba3cf139b
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.18.0'
+      - name: Prepare the locked Expo project
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          timeout 8m npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=30000
+          timeout 4m npx --no-install expo prebuild --platform android --clean --no-install
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('android/app/build.gradle')
+          text = p.read_text()
+          start = text.index('release {', text.index('buildTypes {'))
+          release, count = re.subn(r'^([ \t]*)signingConfig signingConfigs\.debug[ \t]*$', r'\1signingConfig null', text[start:], count=1, flags=re.M)
+          if count != 1:
+              raise SystemExit('Could not select unsigned release signing configuration')
+          p.write_text(text[:start] + release)
+          PY
+      - name: Compile the unsigned Android APK
+        working-directory: android
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export NODE_ENV=production
+          timeout 39m ./gradlew :app:assembleRelease --no-daemon --console=plain --max-workers=3 "-PreactNativeArchitectures=$ABI"
+          mkdir -p ../build-output
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "../build-output/BDFZ-1.2.0-3-$ABI-unsigned.apk"
+          cd ../build-output
+          sha256sum *.apk > SHA256SUMS
+          printf '%s\n' "$SOURCE_SHA" > SOURCE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: companion-1.2.0-3-${{ matrix.abi }}-unsigned
+          path: build-output/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
