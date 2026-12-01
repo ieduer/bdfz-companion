@@ -12,12 +12,14 @@ import {
 import { useRouter, useNavigation } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, SPACING, RADIUS } from '@/constants/theme';
-import { CATEGORIES, ConnectionMode, SiteLink, SiteCategory } from '@/constants/sites';
+import { ConnectionMode, type SiteLink } from '@/constants/sites';
+import { useSiteCatalog } from '@/hooks/useSiteCatalog';
 import { Ionicons } from '@expo/vector-icons';
 import { isAuthenticated, fetchFromUserCenter } from '@/services/auth';
 
 export default function ToolsScreen() {
   const router = useRouter();
+  const categories = useSiteCatalog();
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -122,8 +124,8 @@ export default function ToolsScreen() {
 
   const getCategoryIcon = (catId: string) => {
     switch (catId) {
-      case 'learning': return 'flash-outline';
-      case 'reference': return 'document-text-outline';
+      case 'drill': return 'flash-outline';
+      case 'ref': return 'document-text-outline';
       case 'community': return 'chatbubbles-outline';
       case 'reading': return 'library-outline';
       case 'tools': return 'construct-outline';
@@ -181,7 +183,7 @@ export default function ToolsScreen() {
       >
         {activeSection === 'services' ? (
           <View style={styles.servicesGrid}>
-            {CATEGORIES.map((category) => (
+            {categories.map((category) => (
               <View
                 key={category.id}
                 style={[styles.catSection, { backgroundColor: colors.bgSecondary, borderColor: colors.border }]}
@@ -197,10 +199,12 @@ export default function ToolsScreen() {
 
                 {/* Grid of Site Links */}
                 <View style={styles.linksWrapper}>
-                  {category.links.map((link, idx) => (
+                  {category.links.map((link) => (
                     <Pressable
-                      key={idx}
+                      key={link.id}
                       onPress={() => handleLinkPress(link)}
+                      accessibilityRole="link"
+                      accessibilityLabel={link.aria}
                       style={({ pressed }) => [
                         styles.linkBtn,
                         { backgroundColor: colors.bgPrimary, borderColor: colors.border },

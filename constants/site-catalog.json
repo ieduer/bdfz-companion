@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "study": {
+    "label": "模塊拆解",
+    "href": "https://i.rdfzer.com/study/"
+  },
+  "groups": [
+    {
+      "id": "drill",
+      "side": "left",
+      "label": "操練 · 答題",
+      "links": [
+        {
+          "label": "AI 高考",
+          "href": "https://gk.bdfz.net",
+          "aria": "AI 高考"
+        },
+        {
+          "label": "高考估分",
+          "href": "https://gufen.bdfz.net/",
+          "aria": "高考估分"
+        },
+        {
+          "label": "AI 非連",
+          "href": "https://flx.bdfz.net/",
+          "aria": "AI 非連續性文本"
+        },
+        {
+          "label": "AI 文言",
+          "href": "https://gwyw.bdfz.net/",
+          "aria": "AI 文言"
+        },
+        {
+          "label": "AI 詩詞",
+          "href": "https://shi.bdfz.net/",
+          "aria": "古詩詞鑑賞"
+        },
+        {
+          "label": "AI 散文",
+          "href": "https://gksw.bdfz.net/",
+          "aria": "AI 散文"
+        },
+        {
+          "label": "AI 語用",
+          "href": "https://yyjc.bdfz.net/",
+          "aria": "AI 語用"
+        },
+        {
+          "label": "AI 作文",
+          "href": "https://zw.bdfz.net/",
+          "aria": "AI 作文"
+        },
+        {
+          "label": "高考默寫",
+          "href": "https://recite.bdfz.net/",
+          "aria": "高考默寫 · 背誦、逐句默寫與紙筆批改"
+        },
+        {
+          "label": "高考論語",
+          "href": "https://ly.bdfz.net/",
+          "aria": "高考論語"
+        },
+        {
+          "label": "高考紅樓",
+          "href": "https://hlm.bdfz.net/",
+          "aria": "高考紅樓 · 《紅樓夢》整本書閱讀與北京卷真題"
+        },
+        {
+          "label": "高考真題",
+          "href": "https://gks.bdfz.net/",
+          "aria": "高考真題"
+        },
+        {
+          "label": "AI 英語",
+          "href": "https://yd.bdfz.net/",
+          "aria": "AI Gaokao English 高考英語閱讀"
+        },
+        {
+          "label": "AI 中考",
+          "href": "https://zk.bdfz.net/",
+          "aria": "AI 中考"
+        },
+        {
+          "label": "中考背誦",
+          "href": "https://recite.rdfz.net/",
+          "aria": "琅琅 · 中考古詩文背誦"
+        },
+        {
+          "label": "字靈",
+          "href": "https://wygame.bdfz.net/",
+          "aria": "字靈 · 文言字詞遊戲"
+        },
+        {
+          "label": "書靈",
+          "href": "https://shuling.bdfz.net/",
+          "aria": "書靈 · 中外文學與文化知識收服"
+        },
+        {
+          "label": "詞靈",
+          "href": "https://ciling.bdfz.net/",
+          "aria": "詞靈 · 英文考試詞彙收服遊戲"
+        },
+        {
+          "label": "句靈",
+          "href": "https://quote.bdfz.net/",
+          "aria": "句靈 · 經典名句收服：十二域、原文與出處"
+        },
+        {
+          "label": "靈山",
+          "href": "https://ling.bdfz.net/",
+          "aria": "靈山 · 四殿收服：課文字詞、教材事實與北京真題、飛花令、成語接龍"
+        },
+        {
+          "label": "理靈",
+          "href": "https://li.bdfz.net/",
+          "aria": "理靈 · 五科收服：數學、物理、化學、地理、生物，從小學到 AP"
+        },
+        {
+          "label": "考靈",
+          "href": "https://kaoling.bdfz.net/",
+          "aria": "考靈 · 六類高考題答題模板收服：認題型、按步驟、寫句式、識破設錯"
+        },
+        {
+          "label": "AI 底線",
+          "href": "https://line.bdfz.net/",
+          "aria": "AI 底線 · AI 判斷力與能力邊界測試"
+        }
+      ]
+    },
+    {
+      "id": "ref",
+      "side": "left",
+      "label": "資料 · 課程",
+      "links": [
+        {
+          "label": "語文術語",
+          "href": "https://sy.bdfz.net/",
+          "aria": "語文術語圖谱"
+        },
+        {
+          "label": "辭間",
+          "href": "https://dict.bdfz.net/",
+          "aria": "辭間 · 辭源、虛詞、現漢、教育部辭典與成語典，原頁核對"
+        },
+        {
+          "label": "全科自學",
+          "href": "https://xue.bdfz.net/",
+          "aria": "學 · 初高中全科自學平台"
+        },
+        {
+          "label": "課標演變",
+          "href": "https://curriculum.bdfz.net/",
+          "aria": "中國歷年課程標準與考試評價演變"
+        },
+        {
+          "label": "語文學案",
+          "href": "https://yw.bdfz.net/",
+          "aria": "語文學案"
+        },
+        {
+          "label": "每日作業",
+          "href": "https://homework.bdfz.net/",
+          "aria": "每日作業 · 歷史與最新計畫、私人待辦和日曆訂閱"
+        },
+        {
+          "label": "AI 教材",
+          "href": "https://sun.bdfz.net/",
+          "aria": "AI 高中教材"
+        },
+        {
+          "label": "課本星圖",
+          "href": "https://xt.bdfz.net/",
+          "aria": "課本星圖 · 初高中教材一課一顆星：先猜、讀原文、合上書講一遍再對照"
+        },
+        {
+          "label": "群賢星圖",
+          "href": "https://qx.bdfz.net/",
+          "aria": "群賢星圖 · 全學科教材人物關係"
+        },
+        {
+          "label": "校曆",
+          "href": "https://cal.bdfz.net/",
+          "aria": "校曆"
+        },
+        {
+          "label": "墨痕",
+          "href": "https://mh.bdfz.net/",
+          "aria": "墨痕 · 臺灣國寫佳作原卷館"
+        },
+        {
+          "label": "臺灣指考",
+          "href": "https://tw.bdfz.net/",
+          "aria": "臺灣指考 · 國文原卷與答案閱讀，免登入"
+        },
+        {
+          "label": "韓國高考中韓對照",
+          "href": "https://kr.bdfz.net/",
+          "aria": "韓國高考中韓對照 · 原卷、中文翻譯與校注，免登入"
+        },
+        {
+          "label": "古典詩詞",
+          "href": "https://cp.bdfz.net/",
+          "aria": "古典詩詞 · 詩經至清的詩詞曲文庫，全文檢索與格律，免登入"
+        },
+        {
+          "label": "語文選必",
+          "href": "https://yq.bdfz.net/",
+          "aria": "語文選必 · 語文選擇性必修上中下三冊，課文講解與參考書"
+        },
+        {
+          "label": "XNY Ultra",
+          "href": "https://xny.bdfz.net/",
+          "aria": "XNY Ultra"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "side": "right",
+      "label": "社群 · 抒寫",
+      "links": [
+        {
+          "label": "彣彰",
+          "href": "https://forum.rdfzer.com",
+          "aria": "彣彰論壇"
+        },
+        {
+          "label": "樹洞",
+          "href": "https://tree.bdfz.net/",
+          "aria": "匿名樹洞"
+        },
+        {
+          "label": "時聊",
+          "href": "https://chat.bdfz.net/",
+          "aria": "Anon Hourly Chat 匿名整點聊天"
+        },
+        {
+          "label": "鬥獸",
+          "href": "https://arena.bdfz.net/",
+          "aria": "鬥獸"
+        },
+        {
+          "label": "BLOG",
+          "href": "https://bdfz.net/",
+          "aria": "SUEN 博客"
+        },
+        {
+          "label": "你的BLOG",
+          "title": "你的BLOG",
+          "href": "https://blog.rdfz.net/",
+          "aria": "你的BLOG · 建立、撰寫與管理你的博客"
+        },
+        {
+          "label": "在校",
+          "href": "https://campus.bdfz.net/",
+          "aria": "在校 · 同學之間的失物招領、借還與互助"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "side": "right",
+      "label": "披覽 · 共讀",
+      "links": [
+        {
+          "label": "共讀",
+          "href": "https://coread.bdfz.net/",
+          "aria": "共讀書架 · 中國人的氣質 · 吶喊 · 邊城 · 論語 · 哈姆雷特 · 青史列傳 · 創意寫作文集"
+        },
+        {
+          "label": "共覽",
+          "href": "http://bdfz-cinema.bdfz.net:8765/",
+          "aria": "共覽 · BDFZ 视听中心"
+        },
+        {
+          "label": "死生",
+          "href": "https://900.bdfz.net/",
+          "aria": "死生 · 向死而生"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "side": "right",
+      "label": "器用 · 雜務",
+      "links": [
+        {
+          "label": "下載萬物",
+          "href": "https://xz.bdfz.net/",
+          "aria": "下載萬物 YT-DLP"
+        },
+        {
+          "label": "微信公號",
+          "href": "https://wx.bdfz.net/",
+          "aria": "微信公號存檔"
+        },
+        {
+          "label": "人籟",
+          "href": "https://voice.bdfz.net/",
+          "aria": "人籟 朗讀"
+        },
+        {
+          "label": "希悅考勤",
+          "href": "https://seiue.bdfz.net/",
+          "aria": "希悅考勤"
+        },
+        {
+          "label": "老己",
+          "href": "https://my.bdfz.net/",
+          "aria": "老己 用戶中心"
+        },
+        {
+          "label": "觀照",
+          "href": "https://pulse.bdfz.net/",
+          "aria": "使用情況觀測站"
+        },
+        {
+          "label": "運行狀態",
+          "href": "https://status.bdfz.net/",
+          "aria": "網站運行狀態、更新與 RSS 訂閱"
+        },
+        {
+          "label": "AI 閱卷",
+          "href": "https://mark.bdfz.net/",
+          "aria": "AI 閱卷"
+        },
+        {
+          "label": "高考報考",
+          "href": "https://gk.rdfzer.com/",
+          "aria": "高考報考"
+        },
+        {
+          "label": "榮譽文書",
+          "href": "https://hp.bdfz.net/",
+          "aria": "榮譽文憑文書圖譜"
+        },
+        {
+          "label": "不想做的",
+          "href": "https://path.bdfz.net/",
+          "aria": "不想做的"
+        },
+        {
+          "label": "不想考的",
+          "href": "https://nope.bdfz.net/",
+          "aria": "不想考的"
+        }
+      ]
+    },
+    {
+      "id": "external",
+      "side": "right",
+      "label": "外物",
+      "links": [
+        {
+          "label": "OpenAI",
+          "href": "https://openai.com/news/",
+          "aria": "OpenAI"
+        },
+        {
+          "label": "Claude",
+          "href": "https://claude.ai/",
+          "aria": "Claude"
+        },
+        {
+          "label": "Gemini",
+          "href": "https://gemini.google.com/",
+          "aria": "Gemini"
+        },
+        {
+          "label": "Suen-App安卓版",
+          "href": "https://img.bdfz.net/apps/bdfz-companion/latest.apk",
+          "aria": "Suen-App 安卓版下載"
+        }
+      ]
+    }
+  ]
+}

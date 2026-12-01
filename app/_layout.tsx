@@ -6,6 +6,7 @@ import { StatusBar, useColorScheme } from 'react-native';
 import 'react-native-reanimated';
 
 import AppUpdatePrompt from '@/components/AppUpdatePrompt';
+import { useCatalogLifecycle } from '@/hooks/useSiteCatalog';
 
 export {
   ErrorBoundary,
@@ -40,6 +41,7 @@ export default function RootLayout() {
 import { useIsDark } from '@/constants/theme';
 
 function RootLayoutNav() {
+  useCatalogLifecycle();
   const isDark = useIsDark();
 
   const theme = isDark

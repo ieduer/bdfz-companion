@@ -14,7 +14,8 @@ import Animated, {
   SlideInDown,
   SlideOutDown,
 } from 'react-native-reanimated';
-import { CATEGORIES, SiteLink } from '@/constants/sites';
+import type { SiteLink } from '@/constants/sites';
+import { useSiteCatalog } from '@/hooks/useSiteCatalog';
 import { COLORS, FONTS, SPACING, RADIUS } from '@/constants/theme';
 
 interface ConsoleSearchProps {
@@ -40,12 +41,13 @@ function BlinkingCaret() {
 
 export default function ConsoleSearch({ visible, onClose, onLinkSelect }: ConsoleSearchProps) {
   const [query, setQuery] = useState('');
+  const categories = useSiteCatalog();
   const inputRef = useRef<TextInput>(null);
 
   // Flatten all site links with category metadata for quick indexing
   const allLinks = React.useMemo(() => {
     const list: FlattenedLink[] = [];
-    CATEGORIES.forEach(cat => {
+    categories.forEach(cat => {
       cat.links.forEach(link => {
         list.push({
           ...link,
@@ -55,7 +57,7 @@ export default function ConsoleSearch({ visible, onClose, onLinkSelect }: Consol
       });
     });
     return list;
-  }, []);
+  }, [categories]);
 
   // Filter links based on label or URL query
   const filteredLinks = React.useMemo(() => {

@@ -15,7 +15,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, SPACING, RADIUS } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { isAuthenticated, fetchFromUserCenter } from '@/services/auth';
-import { SERVICES, ConnectionMode } from '@/constants/sites';
+import { useSiteCatalog } from '@/hooks/useSiteCatalog';
+
+const quickActionIcons = {
+  ai_gaokao: 'school-outline',
+  chinese_course: 'book-outline',
+  seiue_attendance: 'calendar-outline',
+  co_reading: 'library-outline',
+  forum: 'chatbox-ellipses-outline',
+} as const;
 
 interface CourseTask {
   id: string;
@@ -27,6 +35,7 @@ interface CourseTask {
 
 export default function HomeScreen() {
   const router = useRouter();
+  const catalogLinks = useSiteCatalog().flatMap(group => group.links);
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -160,25 +169,10 @@ export default function HomeScreen() {
     ]);
   };
 
-  // Quick Action site triggers pulled dynamically from registry
-  const quickActionIds = ['ai_gaokao', 'chinese_course', 'seiue_attendance', 'co_reading', 'forum'];
-  const QUICK_ACTIONS = quickActionIds.map(id => {
-    const service = SERVICES.find(s => s.id === id);
-    let icon = 'construct-outline';
-    if (id === 'ai_gaokao') icon = 'school-outline';
-    else if (id === 'chinese_course') icon = 'book-outline';
-    else if (id === 'seiue_attendance') icon = 'calendar-outline';
-    else if (id === 'co_reading') icon = 'library-outline';
-    else if (id === 'forum') icon = 'chatbox-ellipses-outline';
-    return {
-      label: service?.label || '未知服務',
-      icon,
-      href: service?.url || 'https://bdfz.net/',
-      connectionMode: service?.connectionMode || ConnectionMode.WEBVIEW,
-    };
+  const QUICK_ACTIONS = Object.entries(quickActionIcons).flatMap(([id, icon]) => {
+    const link = catalogLinks.find(site => site.id === id);
+    return link ? [{ icon, href: link.href, label: link.label }] : [];
   });
-
-
 
   const handleActionPress = (action: { label: string; href: string }) => {
     router.push({

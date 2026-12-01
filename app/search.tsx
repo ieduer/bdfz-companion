@@ -14,7 +14,8 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, SPACING, RADIUS } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { ConnectionMode, SERVICES } from '@/constants/sites';
+import { ConnectionMode } from '@/constants/sites';
+import { useSiteCatalog } from '@/hooks/useSiteCatalog';
 
 interface SearchResult {
   id: string;
@@ -36,6 +37,7 @@ const BOOKS_LIST = [
 
 export default function SearchScreen() {
   const router = useRouter();
+  const categories = useSiteCatalog();
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const inputRef = useRef<TextInput>(null);
@@ -61,23 +63,21 @@ export default function SearchScreen() {
       meta: b.meta,
       category: b.category,
     })),
-    ...SERVICES.map(s => ({
-      id: s.id,
-      title: s.label,
+    ...categories.flatMap(category => category.links.map(site => ({
+      id: site.id,
+      title: site.label,
       type: 'tool' as const,
-      typeLabel: '工具服務',
-      meta: s.accessibilityLabel || s.url,
-      url: s.url,
-      connectionMode: s.connectionMode,
-    })),
+      typeLabel: category.label,
+      meta: site.aria,
+      url: site.href,
+      connectionMode: site.connectionMode,
+    }))),
   ];
 
-  // Filtering
-  const filteredResults = query.trim()
-    ? ALL_RESULTS.filter((item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.meta.toLowerCase().includes(query.toLowerCase())
-      )
+  const term = query.trim().toLowerCase();
+  const filteredResults = term
+    ? ALL_RESULTS.filter(item => [item.title, item.meta, item.typeLabel, item.url ?? '']
+        .some(value => value.toLowerCase().includes(term)))
     : [];
 
   const handleResultPress = (item: SearchResult) => {

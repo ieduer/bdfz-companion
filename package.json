@@ -1,12 +1,13 @@
 {
   "name": "bdfz-companion",
   "main": "expo-router/entry",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "expo": "~57.0.4",
     "expo-application": "~57.0.0",
     "expo-constants": "~57.0.3",
+    "expo-file-system": "~57.0.0",
     "expo-font": "~57.0.0",
     "expo-linking": "~57.0.2",
     "expo-router": "~57.0.4",
@@ -39,8 +40,9 @@
     "test:apis-native-waiver": "node scripts/test-apis-native-waiver.mjs",
     "test:url-policy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/test-url-policy.mjs",
     "test:update-policy": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/test-app-update-policy.mjs",
-    "verify": "npm run typecheck && npm run test:apis-native-waiver && npm run check:apis-native-waiver && npm run test:url-policy && npm run test:update-policy && expo install --check",
-    "release:android": "zsh scripts/release-android.zsh"
+    "verify": "npm run typecheck && npm run test:apis-native-waiver && npm run check:apis-native-waiver && npm run test:site-catalog && npm run test:url-policy && npm run test:update-policy && expo install --check",
+    "release:android": "zsh scripts/release-android.zsh",
+    "test:site-catalog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test scripts/test-site-catalog.mjs"
   },
   "private": true
 }

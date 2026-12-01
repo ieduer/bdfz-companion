@@ -6,6 +6,12 @@ Lifecycle: active native App
 Data class: session-bearing App shell; site data remains owned by the embedded Web properties
 Documentation status: source and release verification authority reviewed; physical-device behavior remains separately gated.
 
+## Android portal catalog
+
+The 1.2.0 / versionCode 3 candidate reads the public `https://i.rdfzer.com/site-catalog.json` on launch, screen focus and return to the foreground. Tools, search and home shortcuts use the same data. A successful read is reused for five minutes. The application ships a first-launch offline snapshot and persists the last valid catalog. The external group and installer links are excluded. Only exact destinations retained from the 1.1.0 binary can use the original WebView. Other first-party sites open in the system browser.
+
+The owner requested direct publication of this version with further QA and the registered-phone run waived on 2026-12-01. The version pin in the native direct-API guard is scoped to 1.2.0 / code 3; the WebView URL policy digest remains unchanged. This release-specific decision is not physical-device evidence. Release signing must continue with the existing key and the immutable APK must exist before the fixed download pointer advances.
+
 ## Quick start
 
 - Canonical local path: `/Users/ylsuen/CF/apps/bdfz-companion`

@@ -1,5 +1,11 @@
 # Project State
 
+## 2026-12-01 Android portal catalog
+
+Source candidate 1.2.0, Android versionCode 3, based on master `56a3cdc`. The catalog ships with 61 first-party entries and refreshes from the live portal. Direct publication was requested with device QA waived for this candidate. Public release remains 1.1.0 / code 2 until signed asset promotion. The rollback asset is the immutable 1.1.0 arm64 APK, SHA-256 `1814ac4558e70d66bc801533cc4a3632e5fe47f9256131829f465e9028580dce`.
+
+### Previous state
+
 Last updated: 2026-08-25 PDT
 Current source baseline: `ieduer/bdfz-companion` `master@b99b807e999df26a21193bdf285d712801ff6432`
 Current public release: `v1.1.0`, Android `versionCode=2`
